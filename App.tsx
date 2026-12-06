@@ -184,7 +184,7 @@ export default function App() {
                   <ActivityIndicator color="#A78BFA" size="small" />
                   <Text style={styles.loadingText}>BuildX is thinking...</Text>
                 </View>
-              ) : null
+              ) : undefined
             }
           />
         )}
