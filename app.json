@@ -15,7 +15,7 @@
       "edgeToEdgeEnabled": true
     },
     "web": {
-      "output": "static"
+      "output": "single"
     },
     "experiments": {
       "baseUrl": "/BuildX-App"
