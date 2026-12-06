@@ -35,3 +35,6 @@ jobs:
       - name: Build backend
         working-directory: backend
         run: npm run build
+
+      - name: Verify backend container image
+        run: docker build -t buildx-api:ci ./backend
