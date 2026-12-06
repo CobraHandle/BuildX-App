@@ -124,7 +124,26 @@ export default function App() {
           <Text style={styles.modelText}>QWEN CODER</Text>
         </View>
 
-        {messages.length === 0 ? (
+        {!API_URL ? (
+          <View style={styles.setupState}>
+            <View style={styles.heroMark}>
+              <Text style={styles.heroMarkText}>B</Text>
+            </View>
+            <Text style={styles.eyebrow}>BUILDX AI</Text>
+            <Text style={styles.heading}>Your AI is{"\n"}getting ready.</Text>
+            <Text style={styles.description}>
+              The BuildX workspace is online. We're preparing the AI backend
+              connection so you can start chatting with your coding assistant.
+            </Text>
+            <View style={styles.setupNotice}>
+              <View style={styles.setupDot} />
+              <Text style={styles.setupNoticeText}>AI CONNECTION NOT CONFIGURED</Text>
+            </View>
+            <Text style={styles.setupFootnote}>
+              Your chats will be available here once the BuildX AI service is connected.
+            </Text>
+          </View>
+        ) : messages.length === 0 ? (
           <View style={styles.welcome}>
             <View style={styles.heroMark}>
               <Text style={styles.heroMarkText}>B</Text>
@@ -189,12 +208,13 @@ export default function App() {
           />
         )}
 
-        {error ? (
+        {API_URL && error ? (
           <View style={styles.errorBox}>
             <Text style={styles.errorText}>{error}</Text>
           </View>
         ) : null}
 
+        {API_URL ? (
         <View style={styles.composerArea}>
           <View style={styles.composer}>
             <TextInput
@@ -223,6 +243,7 @@ export default function App() {
             BuildX can make mistakes. Review generated code before using it.
           </Text>
         </View>
+        ) : null}
       </KeyboardAvoidingView>
     </View>
   );
@@ -321,6 +342,34 @@ const styles = StyleSheet.create({
   },
   suggestionText: { color: "#D7D0E1", fontSize: 12, flex: 1 },
   suggestionArrow: { color: "#A78BFA", fontSize: 17, marginLeft: 10 },
+  setupState: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 25,
+    paddingBottom: 42,
+  },
+  setupNotice: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
+    marginTop: 26,
+    paddingHorizontal: 13,
+    paddingVertical: 11,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: "#49365F",
+    backgroundColor: "#1B1525",
+  },
+  setupDot: { width: 7, height: 7, borderRadius: 5, backgroundColor: "#A78BFA" },
+  setupNoticeText: { color: "#C8B6E8", fontSize: 9, fontWeight: "800", letterSpacing: 1 },
+  setupFootnote: {
+    color: "#777080",
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop: 17,
+    maxWidth: 300,
+  },
   messageList: { flex: 1 },
   messageContent: { paddingHorizontal: 16, paddingVertical: 18, gap: 17 },
   messageRow: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
