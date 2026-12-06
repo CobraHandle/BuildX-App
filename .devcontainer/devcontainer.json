@@ -1,0 +1,19 @@
+{
+  "name": "BuildX",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "forwardPorts": [
+    8081,
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "BuildX API",
+      "onAutoForward": "notify"
+    },
+    "8081": {
+      "label": "BuildX web preview",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm install --no-audit --no-fund && npm --prefix backend install --no-audit --no-fund"
+}
