@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "BuildX",
+    "slug": "buildx",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.buildx.assistant"
+    },
+    "android": {
+      "package": "com.buildx.assistant",
+      "edgeToEdgeEnabled": true
+    }
+  }
+}
